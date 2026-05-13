@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Hakama earthy African palette */
+    --background: 38 40% 96%;        /* warm cream */
+    --foreground: 25 30% 12%;        /* deep cocoa */
+
+    --card: 38 45% 98%;
+    --card-foreground: 25 30% 12%;
+
+    --popover: 38 45% 98%;
+    --popover-foreground: 25 30% 12%;
+
+    --primary: 14 65% 42%;           /* terracotta clay */
+    --primary-foreground: 38 45% 97%;
+    --primary-glow: 18 75% 55%;
+
+    --secondary: 80 22% 32%;         /* olive forest */
+    --secondary-foreground: 38 45% 97%;
+
+    --muted: 36 25% 90%;
+    --muted-foreground: 25 15% 38%;
+
+    --accent: 38 60% 60%;            /* warm ochre */
+    --accent-foreground: 25 30% 12%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 38 45% 97%;
+
+    --border: 30 20% 84%;
+    --input: 30 20% 84%;
+    --ring: 14 65% 42%;
+
+    --radius: 1rem;
+
+    --clay: 14 65% 42%;
+    --clay-deep: 14 70% 28%;
+    --olive: 80 22% 32%;
+    --ochre: 38 70% 55%;
+    --cream: 38 50% 95%;
+    --ink: 25 30% 12%;
+
+    --gradient-warm: linear-gradient(135deg, hsl(14 70% 38%), hsl(28 75% 55%));
+    --gradient-earth: linear-gradient(180deg, hsl(38 40% 96%), hsl(36 35% 92%));
+    --gradient-hero: linear-gradient(120deg, hsl(14 70% 28% / 0.92), hsl(25 50% 18% / 0.75));
+
+    --shadow-soft: 0 10px 30px -12px hsl(25 40% 20% / 0.18);
+    --shadow-product: 0 30px 60px -25px hsl(14 50% 25% / 0.35);
+    --shadow-lift: 0 20px 50px -20px hsl(14 50% 25% / 0.4);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 38 40% 96%;
+    --sidebar-foreground: 25 30% 12%;
+    --sidebar-primary: 14 65% 42%;
+    --sidebar-primary-foreground: 38 45% 97%;
+    --sidebar-accent: 36 25% 90%;
+    --sidebar-accent-foreground: 25 30% 12%;
+    --sidebar-border: 30 20% 84%;
+    --sidebar-ring: 14 65% 42%;
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 38 40% 94%;
+    --card: 25 25% 10%;
+    --card-foreground: 38 40% 94%;
+    --popover: 25 25% 10%;
+    --popover-foreground: 38 40% 94%;
+    --primary: 18 75% 55%;
+    --primary-foreground: 25 30% 10%;
+    --secondary: 80 18% 28%;
+    --secondary-foreground: 38 40% 94%;
+    --muted: 25 15% 18%;
+    --muted-foreground: 38 20% 70%;
+    --accent: 38 60% 55%;
+    --accent-foreground: 25 30% 10%;
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 38 40% 94%;
+    --border: 25 15% 20%;
+    --input: 25 15% 20%;
+    --ring: 18 75% 55%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+}
+
+@layer utilities {
+  .container-page { @apply max-w-7xl mx-auto px-6 md:px-10; }
+  .text-balance { text-wrap: balance; }
+  .bg-grain {
+    background-image:
+      radial-gradient(hsl(25 30% 12% / 0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+  .pattern-kente {
+    background-image:
+      repeating-linear-gradient(45deg, hsl(var(--clay) / 0.08) 0 2px, transparent 2px 14px),
+      repeating-linear-gradient(-45deg, hsl(var(--olive) / 0.06) 0 2px, transparent 2px 14px);
+  }
+}
